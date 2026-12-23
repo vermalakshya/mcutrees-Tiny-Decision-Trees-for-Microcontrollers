@@ -1,0 +1,8 @@
+# Same recordings as ac_arc_fault_log300, split so that every appliance is in training, validation and test (the original
+# split tests only on a vacuum cleaner that is not in training). No recording is in two splits.
+# TensorLab: 1024-point FFT, 8 frames.
+name: ac_arc_fault_log300_same
+dataset: D:/industrial_datasets/tensorlab/ac_arc_fault_log300_same
+features: Generic_1024Input_FFTBIN_64Feature_8Frame
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

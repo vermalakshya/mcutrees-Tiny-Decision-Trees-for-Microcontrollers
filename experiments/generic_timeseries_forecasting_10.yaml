@@ -1,0 +1,8 @@
+# The same thermostat, 10 steps ahead: far enough that repeating the last value is a poor forecast.
+name: generic_timeseries_forecasting_10
+task: forecasting
+dataset: data/generic_timeseries_forecasting
+features: {frame_size: 32, stride_size: 0.1}
+forecast: {target: 0, horizon: 10}
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

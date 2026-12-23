@@ -1,0 +1,116 @@
+# TEMPLATE: every option an experiment file accepts. Copy it, rename it, and change what you need.
+#
+#   cp experiments/_template.yaml experiments/my_experiment.yaml
+#   python run.py experiments/my_experiment.yaml
+#
+# The lines that are not commented out are the required ones (it runs as it stands, on the demo data).
+# A line that starts with "#" is an option; remove the "#" to use it. The value shown is the default, unless it says otherwise.
+# Command line: --no-tune (skip the search), --trials N, --compress (smaller multi-class gradient boosting,
+# docs/multiclass_compression.md), --share (trees shared over time, docs/shared_trees.md). Several files can be given:
+# run.py a.yaml b.yaml
+
+
+# ---- required --------------------------------------------------------------------------------------------------------
+
+# Name of the experiment. It is the prefix of the C names and, unless `output:` says otherwise, the output folder name.
+# Start with a letter; use letters, digits and _ only.
+name: template
+
+# What the model answers:
+#   classification (default): a class. regression: a number. forecasting: the next values of one signal.
+# task: classification
+
+# Folder holding the dataset. For classification: <dataset>/classes/<class>/<recording>.csv, and optionally
+# <dataset>/annotations/instances_{train,val,test}_list.txt (the files of each split, relative to classes/).
+# One file = one recording, one column per signal. Without annotations the recordings of each class are split at random.
+# For regression: <dataset>/files/<recording>.csv with the target in the last column (the lists are relative to files/).
+# For forecasting: the same folders; the target is the column named under forecast: below.
+dataset: data/generic_timeseries_classification
+
+# Feature extraction: one of tensorlab's presets. The generic ones (they run on every signal column, so 1 channel gives the
+# number of features shown, 3 channels give three times as many):
+#   Generic_1024Input_FFTBIN_64Feature_8Frame    512 features per channel   FFT with binning
+#   Generic_512Input_FFTBIN_32Feature_8Frame     256
+#   Generic_256Input_FFTBIN_16Feature_8Frame    128
+#   Generic_32Input_FFTBIN_4Feature_8Frame        32
+#   Generic_1024Input_FFT_512Feature_1Frame     512                                  full FFT
+#   Generic_512Input_FFT_256Feature_1Frame      256
+#   Generic_256Input_FFT_128Feature_1Frame      128
+#   Generic_512Input_RAW_512Feature_1Frame      512                                  raw samples
+#   Generic_256Input_RAW_256Feature_1Frame      256
+#   Generic_128Input_RAW_128Feature_1Frame      128
+# For speech (16 kHz .wav): GoogleSpeechCommands_MFCC_Default, 490 features. All presets: src/mcutrees/fe/presets.json
+# Or raw windows (tensorlab's SimpleWindow), the usual choice for regression: frame_size samples per window, and a step of
+# stride_size * frame_size samples from one window to the next:
+#   features: {frame_size: 128, stride_size: 0.25}
+# downsample: n keeps every n-th sample only:  {frame_size: 10, stride_size: 0.1, downsample: 60}
+# A recording must be at least one frame (the number after "Generic_") long, or it is skipped with a warning.
+features: Generic_256Input_FFTBIN_16Feature_8Frame
+
+model:
+  # One algorithm, or a list to compare several. Each is tuned and tested separately and the report compares them.
+  #   decision_tree | random_forest | gradient_boosting
+  algorithm: [decision_tree, random_forest, gradient_boosting]
+  # algorithm: random_forest                        # a single algorithm (same folder layout)
+
+
+# ---- optional --------------------------------------------------------------------------------------------------------
+
+# Where the results go: <dir>/<name>/ . It holds one report.md and one test_vector.c for the whole experiment, and one
+# folder per algorithm with its model .h/.c, user_input_config.h and best_params.yaml. The folder is not emptied: a second
+# run into it overwrites files of the same name.
+# output:
+#   dir: out                                        # any folder; relative paths start where you run run.py
+#   name: template                                  # the folder name; default: the experiment name
+
+# The microcontroller that the report measures flash and RAM for: src/mcutrees/hw/<device>.yaml. The C code is the same for all.
+# device: am13e2_m33
+
+# model:
+#   # Fixed scikit-learn parameters. They are not searched. With a list of algorithms they are keyed by algorithm;
+#   # with a single algorithm write them directly (params: {n_estimators: 20}).
+#   params:
+#     decision_tree: {criterion: gini}
+#     random_forest: {n_estimators: 20}
+#     gradient_boosting: {max_iter: 50}
+
+# Use only the first n signal columns of the files, or the listed ones (the first column is 0). Default: all of them (all files
+# must have the same number).
+# channels: 3
+# channels: [0, 2]
+
+# Only for task: forecasting: the column to predict (the first one is 0) and how many steps ahead, default 1.
+# forecast: {target: 5, horizon: 10}
+
+# How the recordings are split when the dataset has no annotations/ lists. Must add up to 1. Whole recordings are never
+# split, so no window of a recording is in two sets, unless type is within_files: then every recording is cut in time, the
+# first part for train, the next for val and the last for test. The test split is scored once.
+# split: {train: 0.6, val: 0.3, test: 0.1, seed: 0, type: amongst_files}
+
+# Parameter search (random search). On by default: each trial is trained on train and scored on val, and the final model is
+# trained on train. The defaults per algorithm:
+#   decision_tree      max_depth 2-8, min_samples_leaf 1-50 (log)
+#   random_forest      n_estimators 5-40, max_depth 3-8, min_samples_leaf 1-30 (log)
+#   gradient_boosting  max_iter 10-60, max_depth 2-6, max_leaf_nodes 4-31 (log), learning_rate 0.05-0.5 (log), min_samples_leaf 1-50 (log)
+# For regression and forecasting:
+#   decision_tree      max_depth 3-12, min_samples_leaf 1-50 (log)
+#   random_forest      n_estimators 5-40, max_depth 4-10, min_samples_leaf 1-30 (log), max_features sqrt | 0.3 | 1.0
+#   gradient_boosting  as above, with max_iter 20-150
+# tune: false                                       # no search: use model.params as they are
+# tune:
+#   trials: 50                                      # random parameter sets to try
+#   tolerance: 0.003                                # pick the smallest model within this val score of the best. For regression
+#                                                   #   a share of the lowest error, default 0.02 (at most 2% above it)
+#   metric: f1_macro                                # selects the best: accuracy | precision_macro |
+#                                                   #   recall_macro | f1_macro | mcc | roc_auc_macro | pr_auc_macro.
+#                                                   #   For regression: rmse (default) | mae
+#   # Your own space replaces the default one. With a list of algorithms key it by algorithm (an algorithm without an
+#   # entry keeps its default). Each entry is one of:
+#   #   [low, high]                  two integers = a whole number in this range; otherwise a number in this range
+#   #   {low: 1, high: 50, log: true}   spread evenly on a log scale
+#   #   {choice: [gini, entropy]}       one of these
+#   space:
+#     random_forest:
+#       max_depth: [3, 8]
+#       min_samples_leaf: {low: 1, high: 30, log: true}
+#       criterion: {choice: [gini, entropy]}

@@ -1,0 +1,8 @@
+# Recordings are 200-473 samples.
+# Only the first 6 columns are signals: the last 4 (G, C, B, A) are the fault labels.
+name: electrical_fault_6class_dataset
+dataset: data/electrical_fault_6class_dataset
+features: Generic_128Input_RAW_128Feature_1Frame
+channels: 6
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

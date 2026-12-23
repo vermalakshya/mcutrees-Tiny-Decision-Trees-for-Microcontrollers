@@ -1,0 +1,8 @@
+# TensorLab's synthetic induction motor: speed (rpm) from 11 electrical values. The rows are independent, so a row is one sample,
+# which TensorLab's notes also recommend.
+name: induction_motor_speed_prediction
+task: regression
+dataset: data/induction_motor_speed_prediction
+features: {frame_size: 1}
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

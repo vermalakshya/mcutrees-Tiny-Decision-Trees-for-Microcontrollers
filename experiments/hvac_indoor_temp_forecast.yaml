@@ -1,0 +1,9 @@
+# TensorLab's simulated air conditioner: the next indoor temperature from 5 samples of compressor frequency, outdoor and indoor
+# temperature. Settings as in TensorLab.
+name: hvac_indoor_temp_forecast
+task: forecasting
+dataset: data/hvac_indoor_temp_forecast
+features: {frame_size: 5, stride_size: 0.2}
+forecast: {target: 2, horizon: 1}
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

@@ -1,0 +1,8 @@
+# The same motor, up to 5 minutes ahead in steps of 30 s, from the last 5 minutes.
+name: pmsm_rotor_temp_5min
+task: forecasting
+dataset: data/pmsm_rotor_temp
+features: {frame_size: 10, stride_size: 0.1, downsample: 60}
+forecast: {target: 5, horizon: 10}
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

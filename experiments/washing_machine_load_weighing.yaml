@@ -1,0 +1,8 @@
+# TensorLab's washing machine: load (g) from the motor's d/q voltages and currents and the speed. Window as in TensorLab, but a
+# new one every half window (TensorLab: every tenth), because the extra windows are nearly the same and need 5 times the memory.
+name: washing_machine_load_weighing
+task: regression
+dataset: data/washing_machine_load_weighing
+features: {frame_size: 512, stride_size: 0.5}
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

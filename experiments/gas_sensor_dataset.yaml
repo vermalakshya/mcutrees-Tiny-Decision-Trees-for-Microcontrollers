@@ -1,0 +1,8 @@
+name: gas_sensor_dataset
+dataset: data/gas_sensor_dataset
+features: GasSensor_SimpleWindow_64Frame_Scale256
+channels: 10
+split:
+  type: within_files
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

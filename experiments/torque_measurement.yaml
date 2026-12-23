@@ -1,0 +1,8 @@
+# TensorLab's PMSM test bench (Paderborn): torque (Nm) from voltages, currents, speed and temperatures. Window as in TensorLab.
+# The split is by blocks of about 26 minutes, so every cooling condition is in train, val and test.
+name: torque_measurement
+task: regression
+dataset: data/torque_measurement
+features: {frame_size: 128, stride_size: 0.25}
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

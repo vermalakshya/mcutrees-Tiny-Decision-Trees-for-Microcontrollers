@@ -1,0 +1,7 @@
+# TensorLab's google_speech_command example: 10 keywords, _unknown_ and _silence_. 49 time frames x 10 MFCCs = 490 features.
+# Boosting only. Run it again with --compress for the small multi-class version.
+name: google_speech_commands_12class
+dataset: data/google_speech_commands_12class
+features: GoogleSpeechCommands_MFCC_Default
+model:
+  algorithm: gradient_boosting

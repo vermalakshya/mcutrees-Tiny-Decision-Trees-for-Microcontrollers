@@ -1,0 +1,44 @@
+#include "{{ p }}_model.h"
+
+/* keep float results identical to the PC, also with -ffast-math */
+#if defined(__clang__)
+#pragma clang fp contract(off) reassociate(off)
+#endif
+{{ code.declarations }}
+/* kept out of line: otherwise the caller below gets a second copy of the whole model walk */
+#if defined(__GNUC__) || defined(__clang__)
+__attribute__((noinline))
+#endif
+void {{ p }}_scores(const {{ p }}_feature_t *x, int32_t *s)
+{
+{% for value in base %}
+  s[{{ loop.index0 }}] = {{ value }};
+{% endfor %}
+{{ code.body }}}
+
+{% if forest.kind == "forecast" %}
+void {{ p }}_predict(const {{ p }}_feature_t *x, float *y)
+{% else %}
+{{ 'float' if forest.kind == 'value' else 'int32_t' }} {{ p }}_predict(const {{ p }}_feature_t *x)
+{% endif %}
+{
+  int32_t s[{{ forest.n_scores }}];
+  {{ p }}_scores(x, s);
+{% if forest.kind == "forecast" %}
+  {
+    uint32_t i;
+    for (i = 0; i < {{ P }}_HORIZON; i++) y[i] = {{ "" if forest.newest is none else "x[%d] + " % forest.newest }}(float)s[i] * {{ P }}_SCALE;
+  }
+{% elif forest.kind == "value" %}
+  return (float)s[0] * {{ P }}_SCALE;
+{% elif forest.n_scores == 1 %}
+  return s[0] > 0 ? 1 : 0;
+{% else %}
+  {
+    int32_t best = 0, c;
+    for (c = 1; c < {{ forest.n_scores }}; c++) if (s[c] > s[best]) best = c;
+    return best;
+  }
+{% endif %}
+}
+{{ code.functions }}

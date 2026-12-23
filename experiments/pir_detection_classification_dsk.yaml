@@ -1,0 +1,6 @@
+name: pir_detection_classification_dsk
+dataset: data/pir_detection_classification_dsk
+features: PIRDetection_125Input_25Feature_25Frame_1InputChannel_2D
+channels: 1
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

@@ -1,0 +1,8 @@
+# TensorLab's simulated thermostat: the next 2 temperatures from the last 32. Settings as in TensorLab.
+name: generic_timeseries_forecasting
+task: forecasting
+dataset: data/generic_timeseries_forecasting
+features: {frame_size: 32, stride_size: 0.1}
+forecast: {target: 0, horizon: 2}
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

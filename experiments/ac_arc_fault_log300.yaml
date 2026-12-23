@@ -1,0 +1,6 @@
+# TensorLab: 1024-point FFT, 8 frames.
+name: ac_arc_fault_log300
+dataset: data/ac_arc_fault_log300
+features: Generic_1024Input_FFTBIN_64Feature_8Frame
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

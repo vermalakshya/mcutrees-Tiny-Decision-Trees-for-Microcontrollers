@@ -1,0 +1,6 @@
+# Recordings are short (12 to 1117 samples); those under 128 are skipped.
+name: radar_human_pose_detection
+dataset: data/radar_human_pose_detection
+features: Generic_128Input_RAW_128Feature_1Frame
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

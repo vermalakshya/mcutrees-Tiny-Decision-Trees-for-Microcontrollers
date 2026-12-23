@@ -1,0 +1,8 @@
+# UCI 294, combined cycle power plant: electrical output (MW) from temperature, vacuum, pressure and humidity, hourly means in
+# random order.
+name: power_plant_output
+task: regression
+dataset: data/power_plant_output
+features: {frame_size: 1}
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

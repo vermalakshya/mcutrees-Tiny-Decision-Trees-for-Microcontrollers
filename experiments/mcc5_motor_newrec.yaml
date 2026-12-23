@@ -1,0 +1,10 @@
+# MCC5-THU motor set: 23 fault states, 3 vibration + 3 current signals at 12.8 kHz. Not a TensorLab example.
+# Every speed/load setting is in training, but the test recordings are not: training on the recordings with changing speed, test
+# on the ones with changing torque, same state and setting. 23 states: voltage_unbalance_L has no recordings with changing speed.
+# bearing_inner_H at 20 Nm 3000 rpm is not tested, because it has no training recording.
+# The recordings are on D: because of their size (1.5 GB); all mcc5 splits share them.
+name: mcc5_motor_newrec
+dataset: D:/industrial_datasets/tensorlab/mcc5_motor_newrec
+features: Generic_1024Input_FFTBIN_64Feature_8Frame
+model:
+  algorithm: [gradient_boosting]

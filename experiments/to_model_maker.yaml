@@ -1,0 +1,6 @@
+# The preset used for this dataset before.
+name: to_model_maker
+dataset: data/to_model_maker
+features: Generic_256Input_FFTBIN_16Feature_8Frame
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

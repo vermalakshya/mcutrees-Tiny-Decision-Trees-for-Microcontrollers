@@ -1,0 +1,13 @@
+# TI AM13E230x: Cortex-M33 (Armv8-M Mainline, FPv5 single-precision FPU, DSP extension). Facts from the TRM section 1.1.
+# The generated C is the same for every microcontroller. This file only says how much memory the device has and which compiler
+# measures the model for the report. For another device copy it to hw/<name>.yaml and write `device: <name>` in the experiment.
+device: AM13E230x
+flash_bytes: 524288      # up to 512 KB flash
+ram_bytes: 131072        # up to 128 KB SRAM
+# Any compiler that takes GCC's options, with its size tool: TI Arm Clang, arm-none-eabi-gcc (arm-none-eabi-size), ... A full path,
+# or the name alone if it is on the PATH. If it is not found the report gives the size of the model tables only.
+compiler: D:/ti/CCS2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/bin/tiarmclang.exe
+size_tool: D:/ti/CCS2101/ccs/tools/compiler/ti-cgt-armllvm_5.1.1.LTS/bin/tiarmsize.exe
+# The SDK's CCS Release configuration: the generated code compiles cleanly with these flags.
+compile_flags: [-mcpu=cortex-m33, -march=armv8.1-m.main+cdecp0, -mthumb, -mfpu=fpv5-sp-d16, -mfloat-abi=hard, -Wall,
+                -Wextra, -Werror, -O3, -ffast-math, -finline-functions]

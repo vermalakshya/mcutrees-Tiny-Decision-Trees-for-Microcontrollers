@@ -1,0 +1,8 @@
+# MCC5-THU motor set: 24 fault states, 3 vibration + 3 current signals at 12.8 kHz. Not a TensorLab example.
+# Tested on a speed/load setting that is not in training. Split b: test 20 Nm 3000 rpm, validation 40 Nm 3000 rpm.
+# The recordings are on D: because of their size (1.5 GB); the three splits share them.
+name: mcc5_motor_b
+dataset: D:/industrial_datasets/tensorlab/mcc5_motor_b
+features: Generic_1024Input_FFTBIN_64Feature_8Frame
+model:
+  algorithm: [gradient_boosting]

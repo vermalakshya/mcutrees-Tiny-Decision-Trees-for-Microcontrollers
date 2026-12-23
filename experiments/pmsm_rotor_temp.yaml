@@ -1,0 +1,9 @@
+# TensorLab's motor (Paderborn test bench, 2 Hz): the magnet temperature half a second ahead, from 3 samples of ambient, coolant,
+# voltages, current and the magnet itself. As in TensorLab, but a new window every 3 samples instead of every sample.
+name: pmsm_rotor_temp
+task: forecasting
+dataset: data/pmsm_rotor_temp
+features: {frame_size: 3}
+forecast: {target: 5, horizon: 1}
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

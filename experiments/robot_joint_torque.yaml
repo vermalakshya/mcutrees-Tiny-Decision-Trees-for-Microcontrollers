@@ -1,0 +1,8 @@
+# KUKA KR300 industrial robot (TU Kaiserslautern): torque (Nm) of joint 2 from position, velocity and acceleration of the 6 joints
+# at 10 Hz. The test trajectory is the publisher's.
+name: robot_joint_torque
+task: regression
+dataset: data/robot_joint_torque
+features: {frame_size: 4, stride_size: 0.25}
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]

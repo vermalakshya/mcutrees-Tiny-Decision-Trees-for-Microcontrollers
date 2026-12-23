@@ -1,0 +1,8 @@
+# TensorLab: first 6 columns, 256-sample frames.
+# This is tabular data and every preset removes the mean, so expect weak results.
+name: grid_stability_dataset
+dataset: data/grid_stability_dataset
+features: Generic_256Input_FFT_128Feature_1Frame
+channels: 6
+model:
+  algorithm: [decision_tree, random_forest, gradient_boosting]
